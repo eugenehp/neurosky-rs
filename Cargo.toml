@@ -1,0 +1,38 @@
+[package]
+name = "neurosky"
+version = "0.0.1"
+edition = "2021"
+description = "Rust library and TUI for NeuroSky MindWave EEG headsets via the ThinkGear serial protocol"
+keywords = ["eeg", "neurosky", "mindwave", "thinkgear", "bci"]
+authors = ["Eugene Hauptmann"]
+license-file = "LICENSE"
+homepage = "https://github.com/eugenehp/neurosky-rs"
+repository = "https://github.com/eugenehp/neurosky-rs"
+documentation = "https://docs.rs/neurosky"
+readme = "README.md"
+
+[features]
+default = ["tui"]
+tui = ["dep:ratatui", "dep:crossterm"]
+
+[lib]
+name = "neurosky"
+path = "src/lib.rs"
+
+[[bin]]
+name = "neurosky"
+path = "src/main.rs"
+
+[[bin]]
+name = "neurosky-tui"
+path = "src/bin/tui.rs"
+required-features = ["tui"]
+
+[dependencies]
+serialport = "4"
+thiserror = "2"
+libc = "0.2"
+log = "0.4"
+env_logger = "0.11"
+ratatui = { version = "0.30", features = ["crossterm"], optional = true }
+crossterm = { version = "0.29", optional = true }
